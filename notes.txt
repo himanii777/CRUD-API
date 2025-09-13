@@ -1,0 +1,9 @@
+#=== Setup mongodb ===#
+
+
+npm  install mongodb mongoose
+mongodb.com/atlas
+
++New project, change the ip to 0.0.0.0
+
+ra setup then go to database, cluster then connect. open drivers, copy the link
