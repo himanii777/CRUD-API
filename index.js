@@ -11,14 +11,40 @@ app.get("/", (req, res)=>{
     res.sendStatus(200)
 })
 
+//posting the products
 app.post("/api/products", async(req, res)=>{
 
     try{
         const product = await Product.create(req.body);
-        res.sendStatus(200).json(product);
+        res.status(200).json(product);
     }
     catch(error){
-        res.sendStatus(500).json({message: error.message});
+        res.status(500).json({message: error.message});
+
+    }
+})
+
+// viewing the products
+app.get('/api/products', async(req,res)=>{
+    try{
+        const products=await Product.find({}); // {} retrieves all data
+        res.status(200).json(products);
+    }
+    catch(error){
+        res.status(500).json({message: error.message});
+
+    }
+})
+
+//get a specific ID product
+app.get('/api/products/:id', async(req,res)=>{
+    try{
+        const {id} = req.params;
+        const products=await Product.findById(id); // {} retrieves all data
+        res.status(200).json(products);
+    }
+    catch(error){
+        res.status(500).json({message: error.message});
 
     }
 })
@@ -36,7 +62,6 @@ add password and a name=> CRUD-API
 */
 
 
-
 app.listen(PORT, ()=>{
-    console.log(`The server has started in https://localhost:${PORT}`)
+    console.log(`The server has started in http://localhost:${PORT}/`)
 })
