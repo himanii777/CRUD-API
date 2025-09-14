@@ -49,6 +49,25 @@ app.get('/api/products/:id', async(req,res)=>{
     }
 })
 
+
+//update product
+app.put('/api/products/:id', async(req,res)=>{
+    try{
+
+        const{id} = req.params;
+        const product = await Product.findByIdAndUpdate(id, req.body);
+        if (!product){
+            return res.status(404).json({message: "Product not founs"});
+        }
+        const updatedProduct= await Product.findById(id);
+        res.status(200).json(updatedProduct);
+
+    }
+    catch(error){
+        res.status(500).json({message: error.message})
+    }
+})
+
 mongoose.connect("mongodb+srv://Himani:Himani@crud.rqth0hp.mongodb.net/CRUD-API?retryWrites=true&w=majority&appName=CRUD").then(()=>{
     console.log("Connected to the database");
 }).catch(()=>{
