@@ -7,6 +7,10 @@ const PORT = 3000;
 
 app.use(express.json());
 
+/*if u want url encoded form:
+app.use(express.urlencoded({extended: false}))
+*/
+
 app.get("/", (req, res) => {
   res.sendStatus(200);
 });
@@ -60,7 +64,7 @@ app.put("/api/products/:id", async (req, res) => {
 
 //delete product
 
-app.delete("/api/product/:id", async (req, res) => {
+app.delete("/api/products/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const product = await Product.findByIdAndDelete(id);
